@@ -1,21 +1,51 @@
-filename,source_type,original_filename,original_sample_rate,processed_sample_rate,duration_seconds,peak_amplitude,clipping_warning,output_path,status
-common_voice_common_voice_id_20967378.wav,common_voice,common_voice_id_20967378.mp3,48000,16000,5.136,0.51674,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_20967378.wav,SUCCESS
-common_voice_common_voice_id_24477232.wav,common_voice,common_voice_id_24477232.mp3,32000,16000,5.616,0.95134,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_24477232.wav,SUCCESS
-common_voice_common_voice_id_28657647.wav,common_voice,common_voice_id_28657647.mp3,32000,16000,5.328,0.805,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_28657647.wav,SUCCESS
-common_voice_common_voice_id_35928973.wav,common_voice,common_voice_id_35928973.mp3,32000,16000,5.22,0.47584,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_35928973.wav,SUCCESS
-common_voice_common_voice_id_24142794.wav,common_voice,common_voice_id_24142794.mp3,32000,16000,6.516,0.78769,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_24142794.wav,SUCCESS
-common_voice_common_voice_id_20899278.wav,common_voice,common_voice_id_20899278.mp3,48000,16000,5.136,0.46299,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_20899278.wav,SUCCESS
-common_voice_common_voice_id_22146951.wav,common_voice,common_voice_id_22146951.mp3,48000,16000,7.56,0.82824,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_22146951.wav,SUCCESS
-common_voice_common_voice_id_28161798.wav,common_voice,common_voice_id_28161798.mp3,32000,16000,5.148,0.35809,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_28161798.wav,SUCCESS
-common_voice_common_voice_id_20338960.wav,common_voice,common_voice_id_20338960.mp3,48000,16000,6.648,0.41686,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_20338960.wav,SUCCESS
-common_voice_common_voice_id_26709954.wav,common_voice,common_voice_id_26709954.mp3,32000,16000,5.868,0.93959,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_26709954.wav,SUCCESS
-common_voice_common_voice_id_20387848.wav,common_voice,common_voice_id_20387848.mp3,48000,16000,5.256,0.80017,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_20387848.wav,SUCCESS
-common_voice_common_voice_id_20952818.wav,common_voice,common_voice_id_20952818.mp3,48000,16000,8.52,0.70831,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_20952818.wav,SUCCESS
-common_voice_common_voice_id_35113458.wav,common_voice,common_voice_id_35113458.mp3,32000,16000,5.4,0.7794,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_35113458.wav,SUCCESS
-common_voice_common_voice_id_19192818.wav,common_voice,common_voice_id_19192818.mp3,48000,16000,5.112,0.88519,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_19192818.wav,SUCCESS
-common_voice_common_voice_id_30272791.wav,common_voice,common_voice_id_30272791.mp3,32000,16000,6.624,0.44614,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_30272791.wav,SUCCESS
-common_voice_common_voice_id_21553536.wav,common_voice,common_voice_id_21553536.mp3,48000,16000,7.176,0.3315,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_21553536.wav,SUCCESS
-common_voice_common_voice_id_22708805.wav,common_voice,common_voice_id_22708805.mp3,48000,16000,5.016,0.69897,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_22708805.wav,SUCCESS
-common_voice_common_voice_id_35281927.wav,common_voice,common_voice_id_35281927.mp3,32000,16000,6.3,0.69594,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_35281927.wav,SUCCESS
-common_voice_common_voice_id_24069576.wav,common_voice,common_voice_id_24069576.mp3,32000,16000,5.616,0.84808,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_24069576.wav,SUCCESS
-common_voice_common_voice_id_40088845.wav,common_voice,common_voice_id_40088845.mp3,32000,16000,5.148,0.55115,False,d:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\common_voice_common_voice_id_40088845.wav,SUCCESS
+original_filename,output_filename,original_sample_rate,processed_sample_rate,channels,duration_seconds,peak_amplitude,clipping_warning,output_path,status,dataset,speaker
+cv_001.mp3,cv_001.wav,48000,16000,1,5.136,0.516737,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_001.wav,SUCCESS,common_voice,Common Voice
+cv_002.mp3,cv_002.wav,32000,16000,1,5.616,0.951341,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_002.wav,SUCCESS,common_voice,Common Voice
+cv_003.mp3,cv_003.wav,32000,16000,1,5.328,0.804996,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_003.wav,SUCCESS,common_voice,Common Voice
+cv_004.mp3,cv_004.wav,32000,16000,1,5.22,0.475836,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_004.wav,SUCCESS,common_voice,Common Voice
+cv_005.mp3,cv_005.wav,32000,16000,1,6.516,0.787686,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_005.wav,SUCCESS,common_voice,Common Voice
+cv_006.mp3,cv_006.wav,48000,16000,1,5.136,0.462987,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_006.wav,SUCCESS,common_voice,Common Voice
+cv_007.mp3,cv_007.wav,48000,16000,1,7.56,0.828242,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_007.wav,SUCCESS,common_voice,Common Voice
+cv_008.mp3,cv_008.wav,32000,16000,1,5.148,0.358088,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_008.wav,SUCCESS,common_voice,Common Voice
+cv_009.mp3,cv_009.wav,48000,16000,1,6.648,0.416862,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_009.wav,SUCCESS,common_voice,Common Voice
+cv_010.mp3,cv_010.wav,32000,16000,1,5.868,0.939593,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_010.wav,SUCCESS,common_voice,Common Voice
+cv_011.mp3,cv_011.wav,48000,16000,1,5.256,0.800173,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_011.wav,SUCCESS,common_voice,Common Voice
+cv_012.mp3,cv_012.wav,48000,16000,1,8.52,0.708313,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_012.wav,SUCCESS,common_voice,Common Voice
+cv_013.mp3,cv_013.wav,32000,16000,1,5.4,0.779396,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_013.wav,SUCCESS,common_voice,Common Voice
+cv_014.mp3,cv_014.wav,48000,16000,1,5.112,0.885185,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_014.wav,SUCCESS,common_voice,Common Voice
+cv_015.mp3,cv_015.wav,32000,16000,1,6.624,0.446143,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_015.wav,SUCCESS,common_voice,Common Voice
+cv_016.mp3,cv_016.wav,48000,16000,1,7.176,0.331497,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_016.wav,SUCCESS,common_voice,Common Voice
+cv_017.mp3,cv_017.wav,48000,16000,1,5.016,0.698967,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_017.wav,SUCCESS,common_voice,Common Voice
+cv_018.mp3,cv_018.wav,32000,16000,1,6.3,0.695938,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_018.wav,SUCCESS,common_voice,Common Voice
+cv_019.mp3,cv_019.wav,32000,16000,1,5.616,0.848079,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_019.wav,SUCCESS,common_voice,Common Voice
+cv_020.mp3,cv_020.wav,32000,16000,1,5.148,0.551154,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\cv_020.wav,SUCCESS,common_voice,Common Voice
+Rava_hp_N(1).m4a,group_Rava_001.wav,48000,16000,1,4.736,0.097416,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_001.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(2).m4a,group_Rava_002.wav,48000,16000,1,5.675,0.108809,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_002.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(3).m4a,group_Rava_003.wav,48000,16000,1,6.08,0.101278,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_003.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(4).m4a,group_Rava_004.wav,48000,16000,1,9.003,0.126472,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_004.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(5).m4a,group_Rava_005.wav,48000,16000,1,4.096,0.125238,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_005.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(6).m4a,group_Rava_006.wav,48000,16000,1,7.04,0.104177,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_006.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(7).m4a,group_Rava_007.wav,48000,16000,1,6.464,0.102444,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_007.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(8).m4a,group_Rava_008.wav,48000,16000,1,5.099,0.109992,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_008.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(9).m4a,group_Rava_009.wav,48000,16000,1,5.611,0.127672,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_009.wav,SUCCESS,group_recording,Rava
+Rava_hp_N(10).m4a,group_Rava_010.wav,48000,16000,1,4.395,0.103236,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rava_010.wav,SUCCESS,group_recording,Rava
+Rizka_hp_N(1).m4a,group_Rizka_001.wav,48000,16000,1,3.669,0.614771,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_001.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(2).m4a,group_Rizka_002.wav,48000,16000,1,4.181,0.625426,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_002.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(3).m4a,group_Rizka_003.wav,48000,16000,1,4.949,0.607554,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_003.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(4).m4a,group_Rizka_004.wav,48000,16000,1,6.656,0.806715,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_004.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(5).m4a,group_Rizka_005.wav,48000,16000,1,2.987,0.586438,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_005.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(6).m4a,group_Rizka_006.wav,48000,16000,1,5.035,0.834034,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_006.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(7).m4a,group_Rizka_007.wav,48000,16000,1,3.499,0.618768,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_007.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(8).m4a,group_Rizka_008.wav,48000,16000,1,4.096,0.751783,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_008.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(9).m4a,group_Rizka_009.wav,48000,16000,1,4.011,0.610122,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_009.wav,SUCCESS,group_recording,Rizka
+Rizka_hp_N(10).m4a,group_Rizka_010.wav,48000,16000,1,3.84,0.689489,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Rizka_010.wav,SUCCESS,group_recording,Rizka
+Welfee_hp_N(1).m4a,group_Welfee_001.wav,48000,16000,1,3.669,0.366303,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_001.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(2).m4a,group_Welfee_002.wav,48000,16000,1,4.267,0.319408,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_002.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(3).m4a,group_Welfee_003.wav,48000,16000,1,5.547,0.328279,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_003.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(4).m4a,group_Welfee_004.wav,48000,16000,1,8.021,0.389921,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_004.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(5).m4a,group_Welfee_005.wav,48000,16000,1,3.947,0.280172,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_005.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(6).m4a,group_Welfee_006.wav,48000,16000,1,5.461,0.339259,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_006.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(7).m4a,group_Welfee_007.wav,48000,16000,1,4.8,0.351396,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_007.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(8).m4a,group_Welfee_008.wav,48000,16000,1,4.011,0.456497,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_008.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(9).m4a,group_Welfee_009.wav,48000,16000,1,4.437,0.447238,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_009.wav,SUCCESS,group_recording,Welfee
+Welfee_hp_N(10).m4a,group_Welfee_010.wav,48000,16000,1,3.456,0.306656,False,D:\Kuliah\Pengolahan Sinyal Digital\PROJECT\data\processed\clean_speech\group_Welfee_010.wav,SUCCESS,group_recording,Welfee

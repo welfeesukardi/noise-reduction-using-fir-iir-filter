@@ -1,0 +1,9 @@
+stage,count
+Selected metadata rows,20
+Clean speech files,50
+Noisy speech files,150
+FIR filtered files,150
+IIR filtered files,150
+Evaluation rows,300
+Sensitivity raw rows,450
+Sensitivity summary rows,18

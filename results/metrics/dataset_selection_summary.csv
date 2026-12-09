@@ -1,0 +1,8 @@
+metric,value
+metadata_rows,30901
+candidate_count_after_filters,7652
+unique_speaker_candidates,332
+selected_clip_count,20
+selected_unique_speakers,20
+quality_check_success,20
+quality_check_error,0
