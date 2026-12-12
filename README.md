@@ -10,15 +10,15 @@
   </p>
 
   <p align="center">
-    A reproducible Digital Signal Processing (DSP) study comparing a 101-tap Hamming-windowed FIR low-pass filter and a 4th-order Butterworth IIR low-pass filter (SOS) for denoising Indonesian speech audio corrupted with Additive White Gaussian Noise (AWGN), complete with end-to-end Jupyter notebooks and an interactive Streamlit dashboard.
+    Digital Signal Processing (DSP) study comparing a 101-tap Hamming-windowed FIR low-pass filter and a 4th-order Butterworth IIR low-pass filter (SOS) for denoising Indonesian speech audio corrupted with Additive White Gaussian Noise (AWGN). Includes two Jupyter notebooks and a Streamlit dashboard.
   </p>
 </div>
 
 ## Overview
 
-Real-world speech recordings are frequently degraded by broadband background noise that lowers intelligibility and downstream speech-processing accuracy. This project evaluates the practical trade-off between Finite Impulse Response (FIR) and Infinite Impulse Response (IIR) digital low-pass filters on real Indonesian speech recordings rather than purely synthetic sine waves.
+This project compares Finite Impulse Response (FIR) and Infinite Impulse Response (IIR) digital low-pass filters on Indonesian speech recordings degraded by broadband background noise.
 
-The experiment combines 50 clean Indonesian speech recordings from two sources (20 clips from Mozilla Common Voice and 30 primary recordings collected by the team), injects controlled AWGN at 0 dB, 5 dB, and 10 dB (150 noisy clips total), applies both filters independently (300 total evaluations), and compares denoising accuracy, phase behavior, alignment sensitivity, and execution speed.
+The experiment combines 50 clean Indonesian speech recordings (20 clips from Mozilla Common Voice and 30 primary recordings collected by the team), injects controlled AWGN at 0 dB, 5 dB, and 10 dB (150 noisy clips), applies both filters separately (300 evaluations), and measures denoising accuracy, phase behavior, alignment sensitivity, and execution speed.
 
 ## Tech Stack
 
@@ -35,13 +35,13 @@ Additional Python audio libraries used in the notebooks and dashboard: `librosa`
 
 ## Experimental Pipeline
 
-The workflow is split into two self-contained Jupyter notebooks and one interactive web application:
+The workflow is split into two Jupyter notebooks and a Streamlit web app:
 
-1. **Dataset Selection and Quality Screening ([Notebook_01_Audio_Selection_and_Evaluation.ipynb](notebooks/Notebook_01_Audio_Selection_and_Evaluation.ipynb)):** Filters the Indonesian Mozilla Common Voice metadata (`validated.tsv`, 30,901 rows) by community votes (`up_votes >= 2` and `up_votes > down_votes`), non-empty transcript, duration (5 to 15 seconds), and file availability (7,652 candidates across 332 unique speakers). Deduplicates by `client_id` and samples 20 clips (`random_state=7`) into `data/selected/` (`cv_001.mp3` to `cv_020.mp3`). Performs technical audio screening (sample rate, channels, duration, clipping) and samples 10 shared Indonesian sentences (`random_state=17`) from `validated_sentences.tsv` (`clips_count >= 3`) for the 30 primary group recordings.
-2. **Preprocessing and White Noise Injection ([Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb](notebooks/Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb)):** Loads all 50 clean recordings (20 `.mp3` Common Voice + 30 `.m4a` primary recordings), converts them to mono, resamples to 16,000 Hz (Nyquist frequency 8,000 Hz), and exports 16-bit PCM `.wav` files into `data/processed/clean_speech/`. Generates reproducible AWGN at 0 dB, 5 dB, and 10 dB to produce 150 noisy 32-bit float `.wav` files in `data/processed/noisy_speech/white_noise/`.
-3. **FIR and IIR Filter Design and Benchmarking ([Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb](notebooks/Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb)):** Designs a 101-tap Hamming-windowed FIR low-pass filter (`scipy.signal.firwin`, applied with `lfilter`, constant linear-phase group delay of 50 samples / 3.125 ms) and a 4th-order Butterworth IIR low-pass filter in Second-Order Sections form (`scipy.signal.butter(..., output="sos")`, applied with `sosfilt`, nonlinear passband group delay of 1.657 to 3.813 samples), both with cutoff frequency 3,400 Hz at 16,000 Hz sampling rate. Benchmarks execution speed using the median of 5 runs (`time.perf_counter()`) per file.
-4. **Signal Alignment, Evaluation, and Visualization ([Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb](notebooks/Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb)):** Computes a shared `Input SNR` baseline before filtering, aligns FIR outputs by exact 50-sample group delay and IIR outputs by causal bulk-delay cross-correlation (2 samples across all 150 files), and runs a 0-lag sensitivity check for causal IIR. Exports all metrics to `results/metrics/` and generates magnitude response, phase response, group delay, grouped bar charts, SNR/runtime trend lines, stacked 0 dB waveforms, FFT spectra, and STFT spectrograms.
-5. **Interactive Exploration and Live Testing ([dashboard/app.py](dashboard/app.py)):** Serves a four-page Streamlit interface (*Overview*, *Performance Evaluation*, *Audio Comparison*, and *Audio Testing*) for inspecting metrics, listening side by side to Clean, Noisy, FIR, and IIR audio, and testing custom uploaded `.wav` files with adjustable cutoff frequencies (1,000 to 7,000 Hz).
+1. Dataset selection and quality screening ([Notebook_01_Audio_Selection_and_Evaluation.ipynb](notebooks/Notebook_01_Audio_Selection_and_Evaluation.ipynb)): filters the Indonesian Mozilla Common Voice metadata (`validated.tsv`, 30,901 rows) by community votes (`up_votes >= 2` and `up_votes > down_votes`), non-empty transcript, duration (5 to 15 seconds), and file availability (7,652 candidates across 332 unique speakers). Deduplicates by `client_id` and samples 20 clips (`random_state=7`) into `data/selected/` (`cv_001.mp3` to `cv_020.mp3`). Runs technical audio checks (sample rate, channels, duration, clipping) and samples 10 shared Indonesian sentences (`random_state=17`) from `validated_sentences.tsv` (`clips_count >= 3`) for the 30 primary group recordings.
+2. Preprocessing and white noise injection ([Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb](notebooks/Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb)): loads all 50 clean recordings (20 `.mp3` Common Voice and 30 `.m4a` primary recordings), converts them to mono, resamples to 16,000 Hz (Nyquist frequency 8,000 Hz), and exports 16-bit PCM `.wav` files into `data/processed/clean_speech/`. Generates reproducible AWGN at 0 dB, 5 dB, and 10 dB to produce 150 noisy 32-bit float `.wav` files in `data/processed/noisy_speech/white_noise/`.
+3. FIR and IIR filter design and benchmarking ([Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb](notebooks/Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb)): designs a 101-tap Hamming-windowed FIR low-pass filter (`scipy.signal.firwin`, applied with `lfilter`, constant linear-phase group delay of 50 samples / 3.125 ms) and a 4th-order Butterworth IIR low-pass filter in Second-Order Sections form (`scipy.signal.butter(..., output="sos")`, applied with `sosfilt`, nonlinear passband group delay of 1.657 to 3.813 samples), both with cutoff frequency 3,400 Hz at 16,000 Hz sampling rate. Benchmarks execution speed using the median of 5 runs (`time.perf_counter()`) per file.
+4. Signal alignment, evaluation, and plots ([Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb](notebooks/Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb)): computes a shared `Input SNR` baseline before filtering, aligns FIR outputs by exact 50-sample group delay and IIR outputs by causal bulk-delay cross-correlation (2 samples across all 150 files), and runs a 0-lag sensitivity check for causal IIR. Exports metrics to `results/metrics/` and generates magnitude response, phase response, group delay, grouped bar charts, SNR/runtime trend lines, stacked 0 dB waveforms, FFT spectra, and STFT spectrograms.
+5. Dashboard and live testing ([dashboard/app.py](dashboard/app.py)): four-page Streamlit app (*Overview*, *Performance Evaluation*, *Audio Comparison*, and *Audio Testing*) for inspecting metrics, listening side by side to Clean, Noisy, FIR, and IIR audio, and testing uploaded `.wav` files with adjustable cutoff frequencies (1,000 to 7,000 Hz).
 
 ## Evaluation Metrics
 
@@ -57,7 +57,7 @@ $$
 
 ## Key Results
 
-Mean performance across all **50 Indonesian speech clips** (150 noisy files, 300 total evaluations, sourced from [fir_iir_evaluation.csv](results/metrics/fir_iir_evaluation.csv) and [fir_iir_comparison_summary.csv](results/metrics/fir_iir_comparison_summary.csv)):
+Mean performance across all 50 Indonesian speech clips (150 noisy files, 300 total evaluations, sourced from [fir_iir_evaluation.csv](results/metrics/fir_iir_evaluation.csv) and [fir_iir_comparison_summary.csv](results/metrics/fir_iir_comparison_summary.csv)):
 
 | Target SNR | Filter | Mean Input SNR (dB) | Mean Output SNR (dB) | SNR Improvement (dB) | Mean MSE | Mean RMSE | Median Time (s) |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -70,17 +70,17 @@ Mean performance across all **50 Indonesian speech clips** (150 noisy files, 300
 | **Overall** | **FIR (Hamming, 101 taps)** | **5.0000** | **8.4100** | **+3.4100** | **0.001164** | **0.026294** | **0.001668** |
 | **Overall** | **IIR (Butterworth, Order 4)** | **5.0000** | **8.2174** | **+3.2174** | **0.001206** | **0.026846** | **0.000510** |
 
-Summary of findings:
+Main findings:
 
-- **Signal fidelity:** FIR consistently achieves **+0.12 to +0.29 dB** higher Output SNR and lower MSE/RMSE across all noise levels and both datasets, supported by its exact linear phase and steeper stopband roll-off.
-- **Computational efficiency:** IIR (SOS) runs **3.27 times faster** overall (`0.000510 s` vs `0.001668 s` per clip) with a much smaller causal bulk delay (2 samples vs 50 samples).
-- **Alignment sensitivity:** Without compensating IIR's 2-sample causal delay, 10 dB SNR Improvement drops artificially to `-3.1538 dB` on Common Voice and `-2.1876 dB` on Group Recordings (documented in [iir_alignment_sensitivity.csv](results/metrics/iir_alignment_sensitivity.csv)).
+- Signal fidelity: FIR reaches +0.12 to +0.29 dB higher Output SNR and lower MSE/RMSE across all noise levels and both datasets, due to its exact linear phase and steeper stopband roll-off.
+- Execution speed: IIR (SOS) runs 3.27 times faster overall (`0.000510 s` vs `0.001668 s` per clip) with a shorter causal bulk delay (2 samples vs 50 samples).
+- Alignment sensitivity: without compensating IIR's 2-sample causal delay, 10 dB SNR Improvement drops to `-3.1538 dB` on Common Voice and `-2.1876 dB` on Group Recordings (see [iir_alignment_sensitivity.csv](results/metrics/iir_alignment_sensitivity.csv)).
 
 ## Repository Structure
 
 - [notebooks/Notebook_01_Audio_Selection_and_Evaluation.ipynb](notebooks/Notebook_01_Audio_Selection_and_Evaluation.ipynb): Mozilla Common Voice selection, technical quality checks, and sentence sampling for primary recordings.
 - [notebooks/Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb](notebooks/Notebook_02_Audio_Preprocessing_Filtering_Evaluation.ipynb): Audio standardization, AWGN injection, FIR/IIR filter design, filtering, alignment, evaluation, and visualizations.
-- [dashboard/app.py](dashboard/app.py): Interactive Streamlit web application (*AudioLab*) for exploring results and testing live `.wav` uploads.
+- [dashboard/app.py](dashboard/app.py): Streamlit web app (*AudioLab*) for viewing results and testing uploaded `.wav` files.
 - `data/raw/`: Raw Mozilla Common Voice metadata and clips, `selected_sentences.csv`, and `group_recordings/` (30 primary `.m4a` recordings).
 - `data/selected/`: 20 selected Common Voice clips (`cv_001.mp3` to `cv_020.mp3`) and `selected_metadata.csv`.
 - `data/processed/`: Standardized 16 kHz mono clean `.wav` files (50), noisy AWGN `.wav` files (150), FIR outputs (150), and IIR outputs (150).
@@ -118,8 +118,8 @@ streamlit run dashboard/app.py
 
 Bachelor of Data Science, Faculty of Mathematics and Natural Sciences, Universitas Negeri Surabaya (2026):
 
-- **Rava Dwi Andika** (25031554039)
-- **Rizka Ulin Nuha** (25031554145)
-- **Welfee Putri Sukardi** (25031554205)
+- Rava Dwi Andika (25031554039)
+- Rizka Ulin Nuha (25031554145)
+- Welfee Putri Sukardi (25031554205)
 
-**Lecturer:** Moh. Khoridatul Huda, S.Pd., M.Si., Ph.D.
+Lecturer: Moh. Khoridatul Huda, S.Pd., M.Si., Ph.D.
