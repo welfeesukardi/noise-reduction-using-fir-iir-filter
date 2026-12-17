@@ -61,19 +61,19 @@ Mean performance across all 50 Indonesian speech clips (150 noisy files, 300 tot
 
 | Target SNR | Filter | Mean Input SNR (dB) | Mean Output SNR (dB) | SNR Improvement (dB) | Mean MSE | Mean RMSE | Median Time (s) |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 0 dB | FIR (Hamming, 101 taps) | 0.0000 | 3.7128 | +3.7128 | 0.002418 | 0.041214 | 0.001780 |
-| 0 dB | IIR (Butterworth, Order 4) | 0.0000 | 3.5886 | +3.5886 | 0.002490 | 0.041825 | 0.000498 |
-| 5 dB | FIR (Hamming, 101 taps) | 5.0000 | 8.5227 | +3.5227 | 0.000793 | 0.023627 | 0.001644 |
-| 5 dB | IIR (Butterworth, Order 4) | 5.0000 | 8.3555 | +3.3555 | 0.000827 | 0.024128 | 0.000553 |
-| 10 dB | FIR (Hamming, 101 taps) | 10.0000 | 12.9947 | +2.9947 | 0.000279 | 0.014042 | 0.001579 |
-| 10 dB | IIR (Butterworth, Order 4) | 10.0000 | 12.7080 | +2.7080 | 0.000301 | 0.014586 | 0.000478 |
-| **Overall** | **FIR (Hamming, 101 taps)** | **5.0000** | **8.4100** | **+3.4100** | **0.001164** | **0.026294** | **0.001668** |
-| **Overall** | **IIR (Butterworth, Order 4)** | **5.0000** | **8.2174** | **+3.2174** | **0.001206** | **0.026846** | **0.000510** |
+| 0 dB | FIR (Hamming, 101 taps) | 0.0000 | 3.7128 | +3.7128 | 0.002418 | 0.041214 | 0.003543 |
+| 0 dB | IIR (Butterworth, Order 4) | 0.0000 | 3.5886 | +3.5886 | 0.002490 | 0.041825 | 0.001049 |
+| 5 dB | FIR (Hamming, 101 taps) | 5.0000 | 8.5227 | +3.5227 | 0.000793 | 0.023627 | 0.003772 |
+| 5 dB | IIR (Butterworth, Order 4) | 5.0000 | 8.3555 | +3.3555 | 0.000827 | 0.024128 | 0.001139 |
+| 10 dB | FIR (Hamming, 101 taps) | 10.0000 | 12.9947 | +2.9947 | 0.000279 | 0.014042 | 0.003905 |
+| 10 dB | IIR (Butterworth, Order 4) | 10.0000 | 12.7080 | +2.7080 | 0.000301 | 0.014586 | 0.001194 |
+| **Overall** | **FIR (Hamming, 101 taps)** | **5.0000** | **8.4100** | **+3.4100** | **0.001164** | **0.026294** | **0.003740** |
+| **Overall** | **IIR (Butterworth, Order 4)** | **5.0000** | **8.2174** | **+3.2174** | **0.001206** | **0.026846** | **0.001127** |
 
 Main findings:
 
 - Signal fidelity: FIR reaches +0.12 to +0.29 dB higher Output SNR and lower MSE/RMSE across all noise levels and both datasets, due to its exact linear phase and steeper stopband roll-off.
-- Execution speed: IIR (SOS) runs 3.27 times faster overall (`0.000510 s` vs `0.001668 s` per clip) with a shorter causal bulk delay (2 samples vs 50 samples).
+- Execution speed: IIR (SOS) runs 3.32 times faster overall (`0.001127 s` vs `0.003740 s` per clip) with a shorter causal bulk delay (2 samples vs 50 samples).
 - Alignment sensitivity: without compensating IIR's 2-sample causal delay, 10 dB SNR Improvement drops to `-3.1538 dB` on Common Voice and `-2.1876 dB` on Group Recordings (see [iir_alignment_sensitivity.csv](results/metrics/iir_alignment_sensitivity.csv)).
 
 ## Repository Structure
